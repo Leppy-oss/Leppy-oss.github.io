@@ -29,6 +29,8 @@ export default defineConfig({
     schema: {
       GITHUB_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
       WEB3FORMS_ACCESS_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      POSTHOG_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      POSTHOG_HOST: envField.string({ context: "client", access: "public", optional: true }),
     },
   },
   image: {

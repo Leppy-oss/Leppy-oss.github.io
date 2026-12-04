@@ -1,0 +1,22 @@
+<script>
+  import { POSTHOG_KEY, POSTHOG_HOST } from "astro:env/client";
+
+  const key = POSTHOG_KEY;
+
+  if (key) {
+    const start = async () => {
+      const { default: posthog } = await import("posthog-js");
+      posthog.init(key, {
+        api_host: POSTHOG_HOST || "https://us.i.posthog.com",
+        autocapture: true,
+        capture_heatmaps: true,
+        capture_pageview: "history_change",
+        persistence: "memory",
+        person_profiles: "identified_only",
+        respect_dnt: true,
+      });
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(start);
+    else setTimeout(start, 1);
+  }
+</script>
