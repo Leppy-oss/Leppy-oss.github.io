@@ -5,7 +5,7 @@ import astro from "eslint-plugin-astro";
 import globals from "globals";
 
 export default defineConfig(
-  { ignores: ["dist/", ".astro/", "node_modules/", "public/"] },
+  { ignores: ["dist/", ".astro/", "node_modules/", "public/", "**/.wrangler/"] },
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
